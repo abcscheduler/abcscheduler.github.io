@@ -18,11 +18,16 @@
   </header>
   <main class="page-width">
     <section id="gate" class="gate" aria-labelledby="gate-title">
-      <h1 id="gate-title">邀请登录</h1>
-      <p id="gate-description">打开管理员发给你的专属邀请链接，即可查看排期和登记算力需求。</p>
-      <div id="login-actions" class="login-actions" hidden>
-        <button id="sign-in" class="button primary" type="button">接受邀请并登录</button>
-      </div>
+      <h1 id="gate-title">登录算力排期</h1>
+      <p id="gate-description">首次使用请打开管理员发到邮箱的邀请。</p>
+      <form id="login-actions" class="login-actions" method="post" hidden>
+        <div id="login-fields" class="fields login-fields">
+          <label for="login-email">邮箱<input id="login-email" type="email" autocomplete="username" maxlength="254" required></label>
+          <label for="login-password">密码<input id="login-password" type="password" autocomplete="current-password" maxlength="512" required></label>
+          <label id="confirm-field" for="confirm-password" hidden>确认密码<input id="confirm-password" type="password" autocomplete="new-password" maxlength="512"></label>
+        </div>
+        <button id="sign-in" class="button primary" type="submit">登录</button>
+      </form>
       <p id="login-status" role="status" class="message"></p>
     </section>
 
