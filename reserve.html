@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>预约 GPU · 算力排期</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body data-page="reservation">
+  <header class="masthead">
+    <div class="page-width topbar">
+      <a class="wordmark" href="./"><span class="wordmark-code">GPU</span><span>算力排期</span></a>
+      <div class="top-actions"><span id="local-label" class="local-label" hidden>本地测试</span><button id="sign-out" class="button quiet" hidden>退出登录</button></div>
+    </div>
+  </header>
+  <main class="page-width">
+    <section id="gate" class="gate" aria-labelledby="gate-title">
+      <h1 id="gate-title">验证邮箱</h1>
+      <p id="gate-description">使用获邀邮箱登录后，即可登记算力需求。</p>
+      <div id="login-actions" class="login-actions" hidden>
+        <button id="sign-in" class="button primary" type="button">用邮箱验证码登录</button>
+        <button id="guest-test" class="button quiet" type="button" hidden>测试未获邀访问</button>
+      </div>
+      <p id="login-status" role="status" class="message"></p>
+    </section>
+
+    <div id="workspace" hidden>
+      <a id="page-link" class="back-link" href="./">← 返回综合排期</a>
+      <section class="week-heading reserve-heading" aria-labelledby="week-title">
+        <div><h1 id="week-title">预约 GPU</h1><p id="week-range" class="week-range"></p></div>
+        <nav class="week-nav" aria-label="切换预约周">
+          <button id="previous" class="button arrow" type="button" aria-label="上一周">←</button>
+          <button id="today" class="button quiet" type="button">回到本周</button>
+          <button id="next" class="button arrow" type="button" aria-label="下一周">→</button>
+        </nav>
+      </section>
+      <p id="load-status" role="status" class="message"></p>
+      <section class="panel request-panel" aria-labelledby="request-title">
+        <div class="panel-bar"><h2 id="request-title">选择显卡和日期</h2></div>
+        <form id="request-form">
+          <div class="fields">
+            <label for="account">服务器用户名<select id="account" name="account" required><option value="">请选择</option></select></label>
+            <label for="name">姓名<input id="name" name="name" maxlength="50" autocomplete="name" placeholder="输入姓名" required></label>
+          </div>
+          <p class="form-hint">每格代表该显卡的一整天。<span class="mobile-hint">可横向滑动查看七天。</span></p>
+          <div id="picker" class="grid-scroll" tabindex="0" aria-label="显卡时段勾选表，可横向滚动"></div>
+          <div class="request-footer">
+            <div class="submit-bar"><span id="selection-count" aria-live="polite">已选 0 个时段</span><button id="submit" class="button primary" type="submit" disabled>提交预约</button></div>
+            <div class="submission-feedback">
+              <p id="submit-status" class="message" role="status"></p>
+            </div>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
