@@ -58,21 +58,29 @@
               <button id="show-name" type="button" aria-pressed="true">姓名</button><button id="show-account" type="button" aria-pressed="false">用户名</button>
             </div><button id="refresh" class="button quiet" type="button">刷新</button></div>
           </div>
-          <div id="board" class="grid-scroll" tabindex="0" aria-label="综合排期表，可横向滚动"></div>
+          <div class="schedule-table-layout">
+            <div class="period-legend" role="group" aria-label="时段说明">
+              <ul id="period-legend"></ul>
+            </div>
+            <div id="board" class="grid-scroll" tabindex="0" aria-label="综合排期表，可横向滚动"></div>
+          </div>
           <p class="panel-foot mobile-hint">可横向滑动查看七天</p>
         </section>
         <aside class="schedule-sidebar">
           <section id="my-reservations" class="panel" tabindex="-1" aria-labelledby="mine-title">
-            <div class="panel-bar"><h2 id="mine-title">我的预约</h2></div>
+            <div class="panel-bar"><h2 id="mine-title">我的预约</h2><button id="manage-reservations" class="button quiet" type="button" hidden>管理全部</button></div>
             <div id="remove-controls" class="remove-controls" hidden>
-              <span id="remove-count" aria-live="polite">已选 0 个时段</span>
+              <div class="remove-selection">
+                <label for="select-all-reservations"><input id="select-all-reservations" type="checkbox">全选</label>
+                <span id="remove-count" aria-live="polite">已选 0 个时段</span>
+              </div>
               <button id="remove-selected" class="button remove" type="button" disabled>删除所选</button>
             </div>
             <div id="mine" class="directory"></div>
             <p id="delete-status" class="message delete-status" role="status"></p>
           </section>
           <section class="panel" aria-labelledby="directory-title">
-            <div class="panel-bar"><h2 id="directory-title">姓名与用户名</h2></div>
+            <div class="panel-bar"><h2 id="directory-title">姓名与用户名</h2><button id="bind-existing-member" class="button quiet" type="button" hidden>绑定旧账号</button></div>
             <div id="directory" class="directory"></div>
           </section>
         </aside>

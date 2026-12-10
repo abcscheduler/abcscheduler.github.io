@@ -47,9 +47,9 @@
         <form id="request-form">
           <div class="fields">
             <label for="account">服务器用户名<select id="account" name="account" required><option value="">请选择</option></select></label>
-            <label for="name">姓名<input id="name" name="name" maxlength="50" autocomplete="name" placeholder="输入姓名" required></label>
+            <label for="name">姓名<input id="name" name="name" readonly></label>
           </div>
-          <p class="form-hint">每格代表该显卡的一整天。<span class="mobile-hint">可横向滑动查看七天。</span></p>
+          <p class="form-hint">勾选格子左侧预约全天，点右侧铅笔选择时段。<span class="mobile-hint">可横向滑动查看七天。</span></p>
           <div id="picker" class="grid-scroll" tabindex="0" aria-label="显卡时段勾选表，可横向滚动"></div>
           <div class="request-footer">
             <div class="submit-bar"><span id="selection-count" aria-live="polite">已选 0 个时段</span><button id="submit" class="button primary" type="submit" disabled>提交预约</button></div>
